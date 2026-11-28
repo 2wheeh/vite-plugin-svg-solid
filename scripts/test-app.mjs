@@ -4,10 +4,12 @@ import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium, expect } from '@playwright/test'
-import { build, createServer, preview } from 'vite'
 
 const root = resolve(process.argv[2])
 const require = createRequire(resolve(root, 'package.json'))
+const { build, createServer, preview } = await import(
+  pathToFileURL(require.resolve('vite')).href
+)
 const version = require('solid-js/package.json').version
 const webVersion = JSON.parse(
   await readFile(
