@@ -82,26 +82,9 @@ svgs({
 });
 ```
 
-`include` replaces the default `?solid` selection. Explicit Vite asset queries
-always take priority.
-
-For a custom query such as `svgs({ include: '**/*.svg?icon' })`, declare the same
-suffix in a `.d.ts` file included by your TypeScript project.
-
-```ts
-declare module '*.svg?icon' {
-  import type { JSX } from '@solidjs/web';
-  import type { Component } from 'solid-js';
-
-  const icon: Component<JSX.SvgSVGAttributes<SVGSVGElement>>;
-  export default icon;
-}
-```
-
-A bare `*.svg` pattern also changes imports without a query at runtime.
-`vite/client` already declares those imports as URL strings, so a second
-`declare module '*.svg'` can cause a duplicate default export in TypeScript.
-Use a distinct component query to keep both declarations compatible.
+`include` replaces the default `?solid` selection. For custom component imports,
+use a query such as `?icon` with a matching TypeScript declaration so bare `.svg`
+imports keep their Vite URL types. Explicit Vite asset queries always take priority.
 
 `svgo` also accepts an SVGO config object. Defaults use `preset-default` and
 `prefixIds`, preserving `viewBox`. A custom `plugins` list replaces those defaults.
