@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { relative } from 'node:path'
 import type { Config as SvgoConfig } from 'svgo'
 import { normalizePath, type FilterPattern, type Plugin } from 'vite'
-import { svgToComponent } from './lib/component.js'
+import { svgToComponent, svgToRuntimeIdComponent } from './lib/component.js'
 import { createSvgFilter } from './lib/filter.js'
 import { optimizeSvg } from './lib/optimize.js'
 import { createSolidTransform } from './lib/solid.js'
@@ -23,6 +23,7 @@ export interface SvgsOptions {
 export default function svgs(options: SvgsOptions = {}): Plugin {
   const matches = createSvgFilter(options.include, options.exclude)
   const owner = Symbol()
+  const compile = options.runtimeIds ? svgToRuntimeIdComponent : svgToComponent
   let transformSolid: ReturnType<typeof createSolidTransform> | undefined
 
   return {
@@ -45,7 +46,7 @@ export default function svgs(options: SvgsOptions = {}): Plugin {
         prefixPath,
       )
       return {
-        code: svgToComponent(source, filename, options.runtimeIds),
+        code: compile(source, filename),
         map: null,
         meta: { [name]: { owner } },
       }

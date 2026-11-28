@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test'
-import { svgToComponent } from '../src/lib/component.js'
+import { svgToComponent, svgToRuntimeIdComponent } from '../src/lib/component.js'
 import { optimizeSvg } from '../src/lib/optimize.js'
 
 describe('SVG to JSX', () => {
@@ -78,7 +78,7 @@ describe('SVG IDs', () => {
       <use href="#external"/>
       <use href="sprite.svg#shape"/>
     </svg>`
-    const code = svgToComponent(source, 'icon.svg', true)
+    const code = svgToRuntimeIdComponent(source, 'icon.svg')
     expect(code).toContain('createUniqueId()')
     expect(code).toContain('id={"root"}')
     expect(code).toContain('aria-labelledby={"" + svgId + "label external"}')
@@ -95,7 +95,7 @@ describe('SVG IDs', () => {
 
   it('skips runtime ID generation for an SVG without internal IDs', () => {
     expect(
-      svgToComponent('<svg id="root"><path/></svg>', 'icon.svg', true),
+      svgToRuntimeIdComponent('<svg id="root"><path/></svg>', 'icon.svg'),
     ).not.toContain('createUniqueId')
   })
 })
