@@ -46,15 +46,6 @@ describe('component selection', () => {
       expect.stringContaining('Original icon'),
     )
   })
-  it.each(['enc', 'base64', 'unenc'] as const)(
-    'compiles SVGs when the shared SVGO config sets datauri to %s',
-    async (datauri) => {
-      const svgo: SvgoConfig = { datauri, plugins: [] }
-      const result = await load('?solid', { svgo })
-      expect(result).toHaveProperty('code', expect.stringContaining('Original icon'))
-      expect(svgo.datauri).toBe(datauri)
-    },
-  )
   it('allows a custom include and applies exclude', async () => {
     expect(await load('?component', { include: '**/*.svg?component' })).toHaveProperty(
       'code',
@@ -69,4 +60,13 @@ describe('component selection', () => {
       'requires @solidjs/vite-plugin',
     )
   })
+  it.each(['enc', 'base64', 'unenc'] as const)(
+    'compiles SVGs when the shared SVGO config sets datauri to %s',
+    async (datauri) => {
+      const svgo: SvgoConfig = { datauri, plugins: [] }
+      const result = await load('?solid', { svgo })
+      expect(result).toHaveProperty('code', expect.stringContaining('Original icon'))
+      expect(svgo.datauri).toBe(datauri)
+    },
+  )
 })
