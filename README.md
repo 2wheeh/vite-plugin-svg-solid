@@ -8,8 +8,8 @@ Requires Node.js 22.12+ and Vite 8. Use Solid 2 and `@solidjs/vite-plugin` 3
 for new projects. Install matching versions of `solid-js` and `@solidjs/web`.
 
 ```sh
-pnpm add --save-exact solid-js@2.0.4 @solidjs/web@2.0.4
-pnpm add -D vite-plugin-svg-solid vite@^8 @solidjs/vite-plugin@^3
+pnpm add solid-js @solidjs/web
+pnpm add -D vite-plugin-svg-solid vite @solidjs/vite-plugin
 ```
 
 ### Tested combinations
