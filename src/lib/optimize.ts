@@ -7,10 +7,13 @@ export function optimizeSvg(
 ): string {
   if (options === false) return source
 
-  return optimize(source, {
+  const config: SvgoConfig = {
     // Preserve viewBox for responsive sizing, and isolate IDs per file.
     plugins: ['preset-default', 'prefixIds'],
     ...(typeof options === 'object' ? options : {}),
     path: filename,
-  }).data
+  }
+  // Component compilation needs SVG markup, even when sharing an asset config.
+  delete config.datauri
+  return optimize(source, config).data
 }
