@@ -77,21 +77,16 @@ const icons = import.meta.glob<typeof Icon>('./icons/*.svg', {
 
 ## Options
 
-Default optimization gives each file its own ID prefix. Enable `runtimeIds`
-when you render the same SVG more than once and its internal definitions, such as
-gradients or masks, need to resolve within each instance. This also works with
-`svgo: false`. The option rewrites IDs and their references within the SVG source
-at render time. Keep it disabled for SVG sprites whose IDs are referenced by
-other components.
-
 ```ts
 svgs({
   include: '**/*.svg?solid',
   exclude: '**/vendor/**',
   svgo: false, // Disable optimization (enabled by default).
-  runtimeIds: true, // Give each rendered instance its own internal SVG IDs.
+  runtimeIds: true, // Scope internal IDs to each rendered instance.
 });
 ```
+
+Leave `runtimeIds` off for sprites with IDs referenced by other SVGs.
 
 `include` replaces the default `?solid` selection. For custom component imports,
 use a query such as `?icon` with a matching TypeScript declaration so bare `.svg`
