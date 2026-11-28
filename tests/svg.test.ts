@@ -93,6 +93,29 @@ describe('SVG IDs', () => {
     expect(code).toContain('href={"sprite.svg#shape"}')
   })
 
+  it('rewrites local CSS references in variables and exact attribute selectors', () => {
+    const source = `<svg>
+      <style><![CDATA[[id="target"]{--paint:url(#paint);fill:var(--paint)}
+        [id=TARGET i]{stroke:var(--stroke,url(#paint))}
+        [id="external"]{--paint:url(#external)}]]></style>
+      <linearGradient id="paint"/>
+      <path id="target" style="--paint:url(#paint);fill:var(--paint)"/>
+    </svg>`
+    const code = svgToRuntimeIdComponent(source, 'icon.svg')
+    expect(code).toContain('[id=\\"' + '" + svgId + "target\\"')
+    expect(code).toContain('[id=" + svgId + "TARGET i]')
+    expect(code).toContain('--paint:url(#" + svgId + "paint)')
+    expect(code).toContain('var(--stroke,url(#" + svgId + "paint))')
+    expect(code).toContain('[id=\\"external\\"]{--paint:url(#external)}')
+    expect(code).toContain('style={"--paint:url(#" + svgId + "paint);fill:var(--paint)"}')
+
+    const selector = svgToRuntimeIdComponent(
+      '<svg><style>[id="target"]{opacity:.5}</style><path id="target"/></svg>',
+      'icon.svg',
+    )
+    expect(selector).toContain('[id=\\"' + '" + svgId + "target\\"')
+  })
+
   it('skips runtime ID generation for an SVG without internal IDs', () => {
     expect(
       svgToRuntimeIdComponent('<svg id="root"><path/></svg>', 'icon.svg'),

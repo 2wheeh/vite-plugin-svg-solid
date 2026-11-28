@@ -26,6 +26,10 @@ const idReferenceAttributes = new Set([
   'aria-owns',
 ])
 
+function asciiLower(value: string) {
+  return value.replace(/[A-Z]/g, (letter) => letter.toLowerCase())
+}
+
 export function createSvgIdRewriter(root: Element) {
   // The root ID remains available as an ordinary component prop.
   const ids = new Set(
@@ -55,11 +59,13 @@ export function createSvgIdRewriter(root: Element) {
   }
 
   function css(value: string, context: 'stylesheet' | 'declarationList' | 'value') {
-    if (!value.includes('#')) return value
+    if (!value.includes('#') && !(context === 'stylesheet' && value.includes('['))) {
+      return value
+    }
 
     let tree: ReturnType<typeof parse>
     try {
-      tree = parse(value, { context })
+      tree = parse(value, { context, parseCustomProperty: true })
     } catch {
       return value
     }
@@ -71,6 +77,22 @@ export function createSvgIdRewriter(root: Element) {
         node.value = url
       } else if (node.type === 'IdSelector' && ids.has(ident.decode(node.name))) {
         node.name = marker + node.name
+        changed = true
+      } else if (
+        node.type === 'AttributeSelector' &&
+        ident.decode(node.name.name) === 'id' &&
+        node.matcher === '=' &&
+        node.value
+      ) {
+        const id =
+          node.value.type === 'String' ? node.value.value : ident.decode(node.value.name)
+        const matches =
+          ids.has(id) ||
+          (node.flags?.toLowerCase() === 'i' &&
+            [...ids].some((localId) => localId && asciiLower(localId) === asciiLower(id)))
+        if (!matches) return
+        if (node.value.type === 'String') node.value.value = marker + node.value.value
+        else node.value.name = marker + node.value.name
         changed = true
       }
     })
