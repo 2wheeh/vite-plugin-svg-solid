@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 import { svgToComponent } from '../src/lib/component.js'
 
 describe('SVG to JSX', () => {
