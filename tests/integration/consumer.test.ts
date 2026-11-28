@@ -153,6 +153,16 @@ describe.each(fixtures)('%s', (fixture) => {
           document.querySelector('[data-testid="icon"]'),
       ),
     ).toBe(true)
+    expect(
+      await browserPage.page.evaluate(
+        () => (window as Window & { __ssrSvgHref?: string }).__ssrSvgHref,
+      ),
+    ).toBe(
+      await browserPage.page
+        .getByTestId('complex')
+        .locator('use')
+        .getAttribute('xlink:href'),
+    )
   })
 
   test('builds a working client and SSR bundle', async ({

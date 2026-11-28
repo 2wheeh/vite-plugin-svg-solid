@@ -59,6 +59,7 @@
   },
   "dependencies": {
     "@xmldom/xmldom": "^0.9.12",
+    "css-tree": "^3.2.1",
     "svgo": "^4.1.0"
   },
   "peerDependencies": {
@@ -74,6 +75,7 @@
     "@playwright/test": "^1.63.0",
     "@solidjs/vite-plugin": "3.0.1",
     "@solidjs/web": "2.0.4",
+    "@types/css-tree": "^2.3.11",
     "@types/node": "^24.0.0",
     "publint": "^0.3.24",
     "solid-js": "2.0.4",

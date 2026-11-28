@@ -32,6 +32,7 @@ export default function App() {
         <desc>Appended to empty SVG</desc>
       </Empty>
       <Complex data-testid="complex" />
+      <Complex data-testid="complex-repeat" />
       <img src={iconUrl} alt="URL import" />
       <pre data-testid="raw">{raw}</pre>
       <output data-testid="glob">{Object.keys(icons).length}</output>

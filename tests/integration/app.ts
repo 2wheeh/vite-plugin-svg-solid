@@ -79,6 +79,11 @@ export async function checkPage(
   const path = page.locator(`[id="${href.slice(1)}"]`)
   await expectPage(path).toHaveCount(1)
   expect(await path.evaluate((element) => element instanceof SVGPathElement)).toBe(true)
+  const repeated = page.getByTestId('complex-repeat')
+  const repeatedHref = await repeated.locator('use').getAttribute('xlink:href')
+  assert.ok(repeatedHref)
+  expect(repeatedHref).not.toBe(href)
+  await expectPage(repeated.locator(`[id="${repeatedHref.slice(1)}"]`)).toHaveCount(1)
   expect(errors).toEqual([])
 }
 
@@ -103,7 +108,7 @@ export function installHydrationRoute(server: ViteDevServer) {
         await readFile(resolve(server.config.root, 'index.html'), 'utf8')
       ).replace(
         '<div id="app"></div>',
-        `<div id="app">${html}</div><script>window.__ssrIcon = document.querySelector('[data-testid="icon"]')</script>`,
+        `<div id="app">${html}</div><script>window.__ssrIcon = document.querySelector('[data-testid="icon"]');window.__ssrSvgHref = document.querySelector('[data-testid="complex"] use')?.getAttribute('xlink:href')</script>`,
       )
       response.setHeader('Content-Type', 'text/html')
       response.end(
