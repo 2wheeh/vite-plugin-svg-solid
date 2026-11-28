@@ -42,11 +42,11 @@ importers:
         specifier: ^1.63.0
         version: 1.63.0
       '@solidjs/vite-plugin':
-        specifier: 3.0.0-next.46
-        version: 3.0.0-next.46(@solidjs/web@2.0.0-rc.10(solid-js@2.0.0-rc.10))(solid-js@2.0.0-rc.10)(vite@8.3.1(@types/node@24.19.0)(yaml@2.9.1))
+        specifier: 3.0.1
+        version: 3.0.1(@babel/core@7.29.7)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)(vite@8.3.1(@types/node@24.19.0)(yaml@2.9.1))
       '@solidjs/web':
-        specifier: 2.0.0-rc.10
-        version: 2.0.0-rc.10(solid-js@2.0.0-rc.10)
+        specifier: 2.0.4
+        version: 2.0.4(solid-js@2.0.4)
       '@types/node':
         specifier: ^24.0.0
         version: 24.19.0
@@ -54,8 +54,8 @@ importers:
         specifier: ^0.3.24
         version: 0.3.24
       solid-js:
-        specifier: 2.0.0-rc.10
-        version: 2.0.0-rc.10
+        specifier: 2.0.4
+        version: 2.0.4
       tsdown:
         specifier: ^0.21.9
         version: 0.21.10(@arethetypeswrong/core@0.18.5)(publint@0.3.24)(typescript@6.0.3)
@@ -116,6 +116,24 @@ importers:
       solid-js:
         specifier: 2.0.0-rc.9
         version: 2.0.0-rc.9
+      vite:
+        specifier: ^8.3.1
+        version: 8.3.1(@types/node@24.19.0)(yaml@2.9.1)
+      vite-plugin-svg-solid:
+        specifier: workspace:*
+        version: link:../../..
+
+  tests/fixtures/stable:
+    dependencies:
+      '@solidjs/vite-plugin':
+        specifier: 3.0.1
+        version: 3.0.1(@babel/core@7.29.7)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)(vite@8.3.1(@types/node@24.19.0)(yaml@2.9.1))
+      '@solidjs/web':
+        specifier: 2.0.4
+        version: 2.0.4(solid-js@2.0.4)
+      solid-js:
+        specifier: 2.0.4
+        version: 2.0.4
       vite:
         specifier: ^8.3.1
         version: 8.3.1(@types/node@24.19.0)(yaml@2.9.1)
@@ -714,6 +732,11 @@ packages:
     cpu: [arm64]
     os: [darwin]
 
+  '@solidjs/compiler-darwin-arm64@2.0.3':
+    resolution: {integrity: sha512-X0HUNmnrQDayNdnJeXpu96qtHqyHMFAFyOkXN9U4DCc0s+Mx6W30RvyPK7TedMao05osAdr/wWg5ycICxFdRww==}
+    cpu: [arm64]
+    os: [darwin]
+
   '@solidjs/compiler-darwin-x64@2.0.0-rc.10':
     resolution: {integrity: sha512-nkAFmpLS+hZHSXt3LSGIFcc8uXT5OoR7AUoZZVBvIqPs/JgglFOJ7x10jfVkm0uX6tvq5JkDrMzoYWvq6M4RaA==}
     cpu: [x64]
@@ -726,6 +749,11 @@ packages:
 
   '@solidjs/compiler-darwin-x64@2.0.0-rc.9':
     resolution: {integrity: sha512-bxJnKYUvqKyV/hzbgDi2VThb9D8NStr9+RFv1l4rjI8pXZxlqNSPGbISAdzk4DbbXNQdKHNl2ne0M1uuhXPpjA==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@solidjs/compiler-darwin-x64@2.0.3':
+    resolution: {integrity: sha512-N0bySpSsxB4xwF66yqJwnPCzCqnxaorkyucJqFtgl6u3Wi8cYcmUFW9+6CyDm5YLVQBBDnl622KS4t51LD8yNw==}
     cpu: [x64]
     os: [darwin]
 
@@ -743,6 +771,12 @@ packages:
 
   '@solidjs/compiler-linux-arm64-gnu@2.0.0-rc.9':
     resolution: {integrity: sha512-UzugKIkZDfMUJR4GqEeYX5bj5N4xl3TvnsxYhPfkDlulszw6RXpnya0l5xrPKY0woXKz4+rPnvUrA8zJjwJKdA==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@solidjs/compiler-linux-arm64-gnu@2.0.3':
+    resolution: {integrity: sha512-ZxXB/qtHDYlucbBfLRvjGXFjAv1dLs/3PvA0IgU2IjcF0YmBjzHvYp25o7UFi07HLrAsSRZXasND7R2VKMcBLw==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
@@ -765,6 +799,12 @@ packages:
     os: [linux]
     libc: [glibc]
 
+  '@solidjs/compiler-linux-x64-gnu@2.0.3':
+    resolution: {integrity: sha512-xcJp6ApQu30uC+74lj8beulmaZsVo7kXjI+rPgH6SXhRcv74XXa7yvbAyO0v+66+dPXuUT6ztxy5q9zHrfMx+g==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
   '@solidjs/compiler-wasm32-wasi@2.0.0-rc.10':
     resolution: {integrity: sha512-zkzy10zhdDX0gqT5Ky0h0dTv51qzqUs0xhLAOd+EmyjuhcZ+tInj1bEpEj+XoRjCVDiRW4ZWd6Y9j5ILDBwQ5w==}
     engines: {node: '>=14.0.0'}
@@ -775,6 +815,10 @@ packages:
 
   '@solidjs/compiler-wasm32-wasi@2.0.0-rc.9':
     resolution: {integrity: sha512-MvRfGiJhEzn7PJumX8hzKjZjwhmLLa5yym3aG67rG9vs9EB3q2XO+syNUkmBXMMw9WQy3kc/jXh5xmrJz/N3Bg==}
+    engines: {node: '>=14.0.0'}
+
+  '@solidjs/compiler-wasm32-wasi@2.0.3':
+    resolution: {integrity: sha512-DxM+IucpmkzKpS6d9WFMC8HKiw1/OJNx0aapsqMDgh9uPafM7n+lP2+lMI5zzeV7ZokVVGwXxqwhHVNX4hj/Fw==}
     engines: {node: '>=14.0.0'}
 
   '@solidjs/compiler-win32-x64-msvc@2.0.0-rc.10':
@@ -792,6 +836,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@solidjs/compiler-win32-x64-msvc@2.0.3':
+    resolution: {integrity: sha512-nRY5PkGieRnyUH1HASIq3V0YSzfozLQS5U3rSglSqS1a/MY/gAyvPBN2MOtqXBM+QtcOBwHoTLvI0Tx69uzmCQ==}
+    cpu: [x64]
+    os: [win32]
+
   '@solidjs/compiler@2.0.0-rc.10':
     resolution: {integrity: sha512-vz2g7smmjah7OZkht2Kdm4nEO7+8sy42ghtMe8H5nmkllozkiX+4ErxC5PwM3Np8SK/EWYvLMes2NeVGYiDwdQ==}
 
@@ -800,6 +849,9 @@ packages:
 
   '@solidjs/compiler@2.0.0-rc.9':
     resolution: {integrity: sha512-TzxMcJDhVswSEL3UtXuUWfFzIyNBx0LN6KAJZ6ryvlElAEdq2T2mpaw/Vn5fMjXcv0bCqas8CVADBhrkDVfPMg==}
+
+  '@solidjs/compiler@2.0.3':
+    resolution: {integrity: sha512-05CTYXgogEf1Ww7AXFRKbIhmev5RrEyEumBjqyubTD0015l26f6DySW8/pbkEcWIaSRzTtbE4usuMIOOugig/Q==}
 
   '@solidjs/signals@2.0.0-rc.10':
     resolution: {integrity: sha512-+5JN0259Scjqft7kTCv1pc3rMRniAxNr1We748UU2zz7MrE8MVn65IPt8VS3rA/7DubRCxoiBdDl+aUlJY9v5g==}
@@ -810,6 +862,10 @@ packages:
 
   '@solidjs/signals@2.0.0-rc.9':
     resolution: {integrity: sha512-o3pqiTgpH5NR2DstiKrt9s/6+0YOFtv+MfvLONwLsS247I+EWMMyTu9BkRcgd35UR5Pa1DM16lI1/5uaIMY6Gw==}
+    engines: {node: '>=22.12.0'}
+
+  '@solidjs/signals@2.0.4':
+    resolution: {integrity: sha512-U/Z0DOsoJO18Wsw/5piSrJhtj85nMOOD/ldn8ZP+CCA5RVcu4GDheNTOECOZwxCS+l7BVIzIakToJC91Q6lMXQ==}
     engines: {node: '>=22.12.0'}
 
   '@solidjs/vite-plugin@3.0.0-next.34':
@@ -857,6 +913,27 @@ packages:
       '@testing-library/jest-dom':
         optional: true
 
+  '@solidjs/vite-plugin@3.0.1':
+    resolution: {integrity: sha512-dyRU4LJXhzEEgtF32AtUdjqaUuMVYTVLQvhYlT6HcYBvf10yIVmKgW9cg42b5YDxkl6BgAJ9o0OjUnAy3qKb9A==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      '@babel/core': ^7.23.3 || ^8.0.0
+      '@solidjs/babel-plugin': ^2.0.0
+      '@solidjs/start-devtools': ^1.0.0-next.2
+      '@solidjs/web': ^2.0.0
+      '@testing-library/jest-dom': ^5.16.6 || ^5.17.0 || ^6.0.0 || ^7.0.0
+      solid-js: ^2.0.0
+      vite: ^8.0.0 || ^9.0.0
+    peerDependenciesMeta:
+      '@babel/core':
+        optional: true
+      '@solidjs/babel-plugin':
+        optional: true
+      '@solidjs/start-devtools':
+        optional: true
+      '@testing-library/jest-dom':
+        optional: true
+
   '@solidjs/web@2.0.0-rc.10':
     resolution: {integrity: sha512-CHXXV5BtqUkuxz/AM45WUKCYF/OiBhC6fOe9gyiktES2bpKj6SUL2xxIciM7q7G+ewYXAN/SGy1/SNFSrxjrOQ==}
     engines: {node: '>=22.12.0'}
@@ -873,6 +950,12 @@ packages:
     engines: {node: '>=22.12.0'}
     peerDependencies:
       solid-js: ^2.0.0-rc.9
+
+  '@solidjs/web@2.0.4':
+    resolution: {integrity: sha512-E7bEnI/+z5Lj8fthibMbud8zXbdn5fc0/QJpC4kruxmVIwj/FyrkgiMVqfBmILjaYtKXD3QNEZCKyTV3agbH5A==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      solid-js: ^2.0.4
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
@@ -1487,6 +1570,12 @@ packages:
     peerDependencies:
       seroval: ^1.0
 
+  seroval-plugins@1.8.0:
+    resolution: {integrity: sha512-96vBb12rDvPPwdKUgWw1op3fGq8AVBFOr0IllbnM72yR5J9WWXF18cQ4g1XfDO7HCyh2dt70P3XdtyRayP8FWg==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      seroval: ^1.8.0
+
   seroval@1.5.6:
     resolution: {integrity: sha512-rVQVWjjSvlINzaQPZH5JFqsqEsIWdTxY3iJZCnTL/5gQbXIRooVZKI60tVCkOVfzcRPejboxO2t0P89dg5mQaA==}
     engines: {node: '>=10'}
@@ -1494,6 +1583,10 @@ packages:
   seroval@1.6.8:
     resolution: {integrity: sha512-HlSgSAkTk4EqHcje1ptJjfZi1YDv5KbhVJ/d3P7T/nAXua2VmDu+AKDX5VTdFfZf48nDkWB2TKYt0DrCSa+3wg==}
     engines: {node: '>=10'}
+
+  seroval@1.8.2:
+    resolution: {integrity: sha512-zmMxi/9MdLK1MKazLmIP6Rk39RuK0Xydd+QHeOYntS37olJeTjB3+nwVj4ce/ZWiZJeRhcO5htfxt0mUzQBscQ==}
+    engines: {node: '>=20'}
 
   shell-quote@1.11.0:
     resolution: {integrity: sha512-JdxDPD0DBTyu08pq0kPC0xSNet/qsU07qT6IsX1AS8oO2ICNRY4ldNa8OAI6PuwAH8tG3lxEhbqmyp4Dw4036g==}
@@ -1518,6 +1611,10 @@ packages:
 
   solid-js@2.0.0-rc.9:
     resolution: {integrity: sha512-J/oHWnWqe7S0FeIEdIRKDvyyo+HY/TYKr2PrIB8VlePMWuErDg78QHqdsAV7f6HKa9qhWR/23eqzR/ZRV9ep0g==}
+    engines: {node: '>=22.12.0'}
+
+  solid-js@2.0.4:
+    resolution: {integrity: sha512-RaBVDtzYGgQEAcMa9QgyT8UdzOayFgXJ1w1/f8vz7aoeF5tQDZwrHLfM1PDTIuprb8RdMWFGZwwyKCXtXEUX0w==}
     engines: {node: '>=22.12.0'}
 
   source-map-js@1.2.1:
@@ -2350,6 +2447,9 @@ snapshots:
   '@solidjs/compiler-darwin-arm64@2.0.0-rc.9':
     optional: true
 
+  '@solidjs/compiler-darwin-arm64@2.0.3':
+    optional: true
+
   '@solidjs/compiler-darwin-x64@2.0.0-rc.10':
     optional: true
 
@@ -2357,6 +2457,9 @@ snapshots:
     optional: true
 
   '@solidjs/compiler-darwin-x64@2.0.0-rc.9':
+    optional: true
+
+  '@solidjs/compiler-darwin-x64@2.0.3':
     optional: true
 
   '@solidjs/compiler-linux-arm64-gnu@2.0.0-rc.10':
@@ -2368,6 +2471,9 @@ snapshots:
   '@solidjs/compiler-linux-arm64-gnu@2.0.0-rc.9':
     optional: true
 
+  '@solidjs/compiler-linux-arm64-gnu@2.0.3':
+    optional: true
+
   '@solidjs/compiler-linux-x64-gnu@2.0.0-rc.10':
     optional: true
 
@@ -2375,6 +2481,9 @@ snapshots:
     optional: true
 
   '@solidjs/compiler-linux-x64-gnu@2.0.0-rc.9':
+    optional: true
+
+  '@solidjs/compiler-linux-x64-gnu@2.0.3':
     optional: true
 
   '@solidjs/compiler-wasm32-wasi@2.0.0-rc.10':
@@ -2398,6 +2507,13 @@ snapshots:
       '@napi-rs/wasm-runtime': 1.2.4(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)
     optional: true
 
+  '@solidjs/compiler-wasm32-wasi@2.0.3':
+    dependencies:
+      '@emnapi/core': 1.11.3
+      '@emnapi/runtime': 1.11.3
+      '@napi-rs/wasm-runtime': 1.2.4(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)
+    optional: true
+
   '@solidjs/compiler-win32-x64-msvc@2.0.0-rc.10':
     optional: true
 
@@ -2405,6 +2521,9 @@ snapshots:
     optional: true
 
   '@solidjs/compiler-win32-x64-msvc@2.0.0-rc.9':
+    optional: true
+
+  '@solidjs/compiler-win32-x64-msvc@2.0.3':
     optional: true
 
   '@solidjs/compiler@2.0.0-rc.10':
@@ -2434,11 +2553,22 @@ snapshots:
       '@solidjs/compiler-wasm32-wasi': 2.0.0-rc.9
       '@solidjs/compiler-win32-x64-msvc': 2.0.0-rc.9
 
+  '@solidjs/compiler@2.0.3':
+    optionalDependencies:
+      '@solidjs/compiler-darwin-arm64': 2.0.3
+      '@solidjs/compiler-darwin-x64': 2.0.3
+      '@solidjs/compiler-linux-arm64-gnu': 2.0.3
+      '@solidjs/compiler-linux-x64-gnu': 2.0.3
+      '@solidjs/compiler-wasm32-wasi': 2.0.3
+      '@solidjs/compiler-win32-x64-msvc': 2.0.3
+
   '@solidjs/signals@2.0.0-rc.10': {}
 
   '@solidjs/signals@2.0.0-rc.3': {}
 
   '@solidjs/signals@2.0.0-rc.9': {}
+
+  '@solidjs/signals@2.0.4': {}
 
   '@solidjs/vite-plugin@3.0.0-next.34(@solidjs/web@2.0.0-rc.3(solid-js@2.0.0-rc.3))(solid-js@2.0.0-rc.3)(vite@8.3.1(@types/node@24.19.0)(yaml@2.9.1))':
     dependencies:
@@ -2487,6 +2617,19 @@ snapshots:
       - '@tsrx/core'
       - supports-color
 
+  '@solidjs/vite-plugin@3.0.1(@babel/core@7.29.7)(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)(vite@8.3.1(@types/node@24.19.0)(yaml@2.9.1))':
+    dependencies:
+      '@ampproject/remapping': 2.3.0
+      '@solidjs/compiler': 2.0.3
+      '@solidjs/web': 2.0.4(solid-js@2.0.4)
+      magic-string: 0.30.21
+      merge-anything: 5.1.7
+      solid-js: 2.0.4
+      vite: 8.3.1(@types/node@24.19.0)(yaml@2.9.1)
+      vitefu: 1.1.3(vite@8.3.1(@types/node@24.19.0)(yaml@2.9.1))
+    optionalDependencies:
+      '@babel/core': 7.29.7
+
   '@solidjs/web@2.0.0-rc.10(solid-js@2.0.0-rc.10)':
     dependencies:
       seroval: 1.6.8
@@ -2504,6 +2647,13 @@ snapshots:
       seroval: 1.6.8
       seroval-plugins: 1.6.8(seroval@1.6.8)
       solid-js: 2.0.0-rc.9
+
+  '@solidjs/web@2.0.4(solid-js@2.0.4)':
+    dependencies:
+      csstype: 3.2.3
+      seroval: 1.8.2
+      seroval-plugins: 1.8.0(seroval@1.8.2)
+      solid-js: 2.0.4
 
   '@standard-schema/spec@1.1.0': {}
 
@@ -3051,9 +3201,15 @@ snapshots:
     dependencies:
       seroval: 1.6.8
 
+  seroval-plugins@1.8.0(seroval@1.8.2):
+    dependencies:
+      seroval: 1.8.2
+
   seroval@1.5.6: {}
 
   seroval@1.6.8: {}
+
+  seroval@1.8.2: {}
 
   shell-quote@1.11.0: {}
 
@@ -3085,6 +3241,12 @@ snapshots:
       csstype: 3.2.3
       seroval: 1.6.8
       seroval-plugins: 1.6.8(seroval@1.6.8)
+
+  solid-js@2.0.4:
+    dependencies:
+      '@solidjs/signals': 2.0.4
+      seroval: 1.8.2
+      seroval-plugins: 1.8.0(seroval@1.8.2)
 
   source-map-js@1.2.1: {}
 
