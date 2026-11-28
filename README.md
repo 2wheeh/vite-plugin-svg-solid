@@ -60,8 +60,9 @@ export default function App() {
 ```
 
 Props override root SVG attributes. Reactive props, events, and `ref` work as in
-Solid. JSX children passed to the component are appended after the SVG’s source
-content. Import SVGs from your source directory, outside `public`.
+Solid. JSX children, such as a `<desc>`, are appended after the SVG's source
+content. For an accessible name supplied at render time, pass `aria-label`.
+Import SVGs from your source directory, outside `public`.
 
 Import multiple icons:
 

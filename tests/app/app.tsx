@@ -29,7 +29,7 @@ export default function App() {
         <desc>Width {size()}</desc>
       </Icon>
       <Empty data-testid="empty">
-        <title>Appended to empty SVG</title>
+        <desc>Appended to empty SVG</desc>
       </Empty>
       <Complex data-testid="complex" />
       <img src={iconUrl} alt="URL import" />

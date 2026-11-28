@@ -44,8 +44,12 @@ export async function checkPage(
   await icon.click()
   await expectPage(icon).toHaveAttribute('width', '41')
   await expectPage(icon.locator('title')).toHaveText('Original icon')
-  await expectPage(icon.locator('desc')).toHaveText('Width 41')
-  await expectPage(page.getByTestId('empty').locator('title')).toHaveText(
+  const description = icon.locator('desc')
+  await expectPage(description).toHaveText('Width 41')
+  expect(await description.evaluate((node) => node.namespaceURI)).toBe(
+    'http://www.w3.org/2000/svg',
+  )
+  await expectPage(page.getByTestId('empty').locator('desc')).toHaveText(
     'Appended to empty SVG',
   )
   await expectPage(page.getByTestId('complex').locator('text')).toHaveText(
