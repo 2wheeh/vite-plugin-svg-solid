@@ -1,9 +1,14 @@
 import { DOMParser, type Element, type Node } from '@xmldom/xmldom'
 
+const svgNamespace = 'http://www.w3.org/2000/svg'
+
 function serialize(node: Node, root = false): string {
   switch (node.nodeType) {
     case 1: {
       const element = node as Element
+      // JSX becomes inline HTML, so SVG elements need their unqualified names.
+      const tagName =
+        element.namespaceURI === svgNamespace ? element.localName : element.tagName
       const attributes = Array.from(
         element.attributes,
         (attribute) => ` ${attribute.name}={${JSON.stringify(attribute.value)}}`,
@@ -11,7 +16,7 @@ function serialize(node: Node, root = false): string {
       const children = Array.from(element.childNodes, (child) => serialize(child)).join(
         '',
       )
-      return `<${element.tagName}${attributes}${root ? ' {...props}' : ''}>${children}${root ? '{props.children}' : ''}</${element.tagName}>`
+      return `<${tagName}${attributes}${root ? ' {...props}' : ''}>${children}${root ? '{props.children}' : ''}</${tagName}>`
     }
     case 3:
     case 4:
@@ -29,7 +34,7 @@ export function svgToComponent(source: string, filename: string): string {
     },
   }).parseFromString(source, 'image/svg+xml')
   const root = document.documentElement
-  if (root?.tagName !== 'svg') {
+  if (root?.localName !== 'svg' || (root.prefix && root.namespaceURI !== svgNamespace)) {
     throw new Error(`${filename}: Expected an <svg> root element`)
   }
   return `export default function SvgComponent(props = {}) { return ${serialize(root, true)}; }`

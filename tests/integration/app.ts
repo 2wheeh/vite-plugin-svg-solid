@@ -74,7 +74,9 @@ export async function checkPage(
       node.getAttributeNS('http://www.w3.org/1999/xlink', 'href'),
     ),
   ).toBe(href)
-  await expectPage(page.locator(`[id="${href.slice(1)}"]`)).toHaveCount(1)
+  const path = page.locator(`[id="${href.slice(1)}"]`)
+  await expectPage(path).toHaveCount(1)
+  expect(await path.evaluate((element) => element instanceof SVGPathElement)).toBe(true)
   expect(errors).toEqual([])
 }
 
