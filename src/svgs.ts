@@ -17,6 +17,7 @@ export interface SvgsOptions {
 /** Import `icon.svg?solid` as a Solid 2 component. Requires `@solidjs/vite-plugin`. */
 export default function svgs(options: SvgsOptions = {}): Plugin {
   const matches = createSvgFilter(options.include, options.exclude)
+  const owner = Symbol()
   let transformSolid: ReturnType<typeof createSolidTransform> | undefined
 
   return {
@@ -30,10 +31,14 @@ export default function svgs(options: SvgsOptions = {}): Plugin {
       const filename = id.split('?', 1)[0] as string
       this.addWatchFile(filename)
       const source = optimizeSvg(await readFile(filename, 'utf8'), filename, options.svgo)
-      return { code: svgToComponent(source, filename), map: null }
+      return {
+        code: svgToComponent(source, filename),
+        map: null,
+        meta: { svgSolidOwner: owner },
+      }
     },
     async transform(source, id, transformOptions) {
-      if (!matches(id)) return
+      if (!matches(id) || this.getModuleInfo(id)?.meta.svgSolidOwner !== owner) return
       return transformSolid?.call(this, source, id, transformOptions)
     },
   }

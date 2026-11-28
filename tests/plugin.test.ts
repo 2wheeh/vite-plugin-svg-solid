@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url'
-import { createServer, type ViteDevServer } from 'vite'
+import solid from '@solidjs/vite-plugin'
+import { build, createServer, type ViteDevServer } from 'vite'
 import { afterEach, describe, expect, it } from 'vite-plus/test'
 import svgs from '../src/index.js'
 
@@ -59,4 +60,28 @@ describe('component selection', () => {
       'requires @solidjs/vite-plugin',
     )
   })
+})
+
+it('compiles a module once when multiple SVG plugin filters match', async () => {
+  const root = fileURLToPath(new URL('./app', import.meta.url))
+  const config = {
+    root,
+    configFile: false as const,
+    plugins: [
+      svgs({ include: '**/icon.svg?solid', svgo: false }),
+      svgs(),
+      solid({ ssr: true }),
+    ],
+  }
+  const server = await createServer({
+    ...config,
+    server: { middlewareMode: true, watch: null, ws: false },
+  })
+  servers.push(server)
+  const icon = await server.ssrLoadModule('/icon.svg?solid')
+  expect(icon.default).toBeTypeOf('function')
+  expect(icon.$$moduleUrl).toBe('icon.svg?solid')
+  await expect(
+    build({ ...config, build: { ssr: 'server.tsx', write: false } }),
+  ).resolves.toBeDefined()
 })
