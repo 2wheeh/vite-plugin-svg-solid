@@ -62,9 +62,6 @@ export default function App() {
 Props override root SVG attributes. Reactive props, events, and `ref` work as in
 Solid. Import SVGs from your source directory, outside `public`.
 
-Component imports use SVG markup even when a shared SVGO config sets `datauri`.
-Use Vite's `?inline` query to import a data URL.
-
 Import multiple icons:
 
 ```ts
