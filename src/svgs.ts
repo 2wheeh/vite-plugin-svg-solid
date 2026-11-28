@@ -1,4 +1,10 @@
 import { readFile } from 'node:fs/promises'
+import {
+  addSegment,
+  GenMapping,
+  setSourceContent,
+  toEncodedMap,
+} from '@jridgewell/gen-mapping'
 import type { Config as SvgoConfig } from 'svgo'
 import type { FilterPattern, Plugin } from 'vite'
 import { svgToComponent } from './lib/component.js'
@@ -33,15 +39,22 @@ export default function svgs(options: SvgsOptions = {}): Plugin {
       if (!matches(id)) return
       const filename = id.split('?', 1)[0] as string
       this.addWatchFile(filename)
-      const source = optimizeSvg(await readFile(filename, 'utf8'), filename, options.svgo)
+      const original = await readFile(filename, 'utf8')
+      const source = optimizeSvg(original, filename, options.svgo)
       const code = svgToComponent(source, filename)
+      const map = new GenMapping()
+      setSourceContent(map, filename, original)
+      // Optimization and JSX serialization can change the SVG's entire structure.
+      for (const [line, text] of code.split('\n').entries()) {
+        if (text) addSegment(map, line, 0, filename, 0, 0)
+      }
       let ids = loaded.get(this.environment)
       if (!ids) {
         ids = new Set()
         loaded.set(this.environment, ids)
       }
       ids.add(id)
-      return { code, map: null }
+      return { code, map: JSON.stringify(toEncodedMap(map)) }
     },
     async transform(source, id, transformOptions) {
       if (!matches(id) || !loaded.get(this.environment)?.delete(id)) return

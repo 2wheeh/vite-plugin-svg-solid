@@ -1,6 +1,7 @@
-import type { Config as SvgoConfig } from 'svgo'
+import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import solid from '@solidjs/vite-plugin'
+import type { Config as SvgoConfig } from 'svgo'
 import { build, createServer, type ViteDevServer } from 'vite'
 import { afterEach, describe, expect, it } from 'vite-plus/test'
 import svgs, { type SvgsOptions } from '../src/index.js'
@@ -120,4 +121,49 @@ it('transforms direct dev requests before the module enters the graph', async ()
   const ssr = await server.transformRequest('/icon.svg?solid', { ssr: true })
   expect(ssr?.code).toContain('Original icon')
   expect(ssr?.code.match(/const \$\$moduleUrl =/g)).toHaveLength(1)
+})
+
+it('maps transformed SVG modules to their original XML in development', async () => {
+  const root = fileURLToPath(new URL('./app', import.meta.url))
+  const original = await readFile(new URL('./app/icon.svg', import.meta.url), 'utf8')
+  const server = await createServer({
+    root,
+    configFile: false,
+    plugins: [svgs(), solid({ ssr: true })],
+    server: { middlewareMode: true, watch: null, ws: false, hmr: false },
+  })
+  servers.push(server)
+  const result = await server.transformRequest('/icon.svg?solid')
+  expect(result?.map).toMatchObject({
+    sources: [expect.stringMatching(/(?:^|\/)icon\.svg$/)],
+    sourcesContent: [original],
+    mappings: expect.stringMatching(/.+/),
+  })
+})
+
+it('keeps the XML source in production source maps', async () => {
+  const root = fileURLToPath(new URL('./app', import.meta.url))
+  const original = await readFile(new URL('./app/icon.svg', import.meta.url), 'utf8')
+  const result = await build({
+    root,
+    configFile: false,
+    plugins: [svgs(), solid({ ssr: true })],
+    build: { ssr: 'server.tsx', sourcemap: true, write: false },
+  })
+  const sources = [result].flat().flatMap((bundle) =>
+    'output' in bundle
+      ? bundle.output.flatMap((output) =>
+          output.type === 'chunk' && output.map
+            ? output.map.sources.map((name, index) => ({
+                name,
+                content: output.map?.sourcesContent[index],
+              }))
+            : [],
+        )
+      : [],
+  )
+  expect(sources).toContainEqual({
+    name: expect.stringMatching(/(?:^|\/)icon\.svg$/),
+    content: original,
+  })
 })
