@@ -1,5 +1,6 @@
 import type { Element } from '@xmldom/xmldom'
 import { generate, ident, parse, walk } from 'css-tree'
+import { ariaIdReferenceAttributes } from './aria.js'
 
 const resourceAttributes = new Set([
   'clip-path',
@@ -13,17 +14,6 @@ const resourceAttributes = new Set([
   'marker-start',
   'mask',
   'stroke',
-])
-
-const idReferenceAttributes = new Set([
-  'aria-activedescendant',
-  'aria-controls',
-  'aria-describedby',
-  'aria-details',
-  'aria-errormessage',
-  'aria-flowto',
-  'aria-labelledby',
-  'aria-owns',
 ])
 
 function asciiLower(value: string) {
@@ -103,7 +93,7 @@ export function createSvgIdRewriter(root: Element) {
     attribute(name: string, value: string, isRoot: boolean) {
       if (name === 'id' && !isRoot) return expression(scoped(value))
       if (name === 'href' || name === 'xlink:href') return expression(fragment(value))
-      if (idReferenceAttributes.has(name)) {
+      if (ariaIdReferenceAttributes.has(name)) {
         return expression(value.replace(/\S+/g, (id) => scoped(id)))
       }
       if (name === 'begin' || name === 'end') {

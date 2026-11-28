@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
-import { optimize, type Config as SvgoConfig } from 'svgo'
+import { optimize, type Config as SvgoConfig, type PluginConfig } from 'svgo'
+import { preserveAriaIds } from './aria.js'
 
 function componentConfig(options: SvgoConfig): SvgoConfig {
   const config = { ...options }
@@ -16,20 +17,25 @@ export function optimizeSvg(
 ): string {
   if (options === false) return source
 
-  const plugins: SvgoConfig['plugins'] =
+  const prefix =
     prefixPath === undefined
-      ? [{ name: 'preset-default', params: { overrides: { cleanupIds: false } } }]
-      : [
-          'preset-default',
-          {
-            name: 'prefixIds',
-            params: {
-              prefix:
-                'svg-' +
-                createHash('sha256').update(prefixPath).digest('hex').slice(0, 12),
-            },
-          },
-        ]
+      ? undefined
+      : 'svg-' + createHash('sha256').update(prefixPath).digest('hex').slice(0, 12)
+  const aria = prefix ? preserveAriaIds(prefix + '__') : undefined
+  const preset: PluginConfig = {
+    name: 'preset-default',
+    params: {
+      overrides: {
+        cleanupIds: aria ? { preserve: aria.preserve } : false,
+        removeUnknownsAndDefaults: { keepRoleAttr: true },
+        removeDesc: false,
+      },
+    },
+  }
+  const plugins: SvgoConfig['plugins'] =
+    aria && prefix
+      ? [aria.collect, preset, { name: 'prefixIds', params: { prefix } }, aria.rewrite]
+      : [preset]
   return optimize(source, {
     plugins,
     ...(typeof options === 'object' ? componentConfig(options) : {}),

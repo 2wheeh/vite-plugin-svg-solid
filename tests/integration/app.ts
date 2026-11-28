@@ -81,6 +81,7 @@ export async function checkPage(
   expect(await path.evaluate((element) => element instanceof SVGPathElement)).toBe(true)
   const logos = page.getByTestId(/^solid-logo/)
   await expectPage(logos).toHaveCount(2)
+  await expectPage(page.getByRole('img', { name: 'Solid', exact: true })).toHaveCount(2)
   const paints = await logos.evaluateAll((elements) =>
     elements.map((logo) => ({
       ids: Array.from(
