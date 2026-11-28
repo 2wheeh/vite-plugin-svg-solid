@@ -74,10 +74,6 @@ const icons = import.meta.glob<typeof Icon>('./icons/*.svg', {
 });
 ```
 
-Vite needs the type argument to infer the component type for the custom `?solid`
-query. With `eager: true`, the values are components. With the default lazy mode,
-the values are functions that resolve to components.
-
 ## Options
 
 ```ts
