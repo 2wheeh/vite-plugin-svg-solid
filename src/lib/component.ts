@@ -11,7 +11,8 @@ function serialize(node: Node, root = false): string {
       const children = Array.from(element.childNodes, (child) => serialize(child)).join(
         '',
       )
-      return `<${element.tagName}${attributes}${root ? ' {...props}' : ''}>${children}</${element.tagName}>`
+      const appended = root ? '{props.children}' : ''
+      return `<${element.tagName}${attributes}${root ? ' {...props}' : ''}>${children}${appended}</${element.tagName}>`
     }
     case 3:
     case 4:
