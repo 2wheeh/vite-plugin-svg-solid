@@ -88,10 +88,4 @@ TypeScript module declarations. Explicit Vite asset queries always take priority
 `svgo` also accepts an SVGO config object. Defaults use `preset-default` and
 `prefixIds`, preserving `viewBox`. A custom `plugins` list replaces those defaults.
 
-## Development
-
-The development toolchain uses Vite+ and pnpm. Use Node.js 24.11 or later on the
-Node 24 release line, then run `pnpm install`, `pnpm exec playwright install chromium`,
-and `pnpm verify`.
-
 MIT.
