@@ -65,12 +65,18 @@ Solid. Import SVGs from your source directory, outside `public`.
 Import multiple icons:
 
 ```ts
-const icons = import.meta.glob('./icons/*.svg', {
+import type Icon from './icon.svg?solid';
+
+const icons = import.meta.glob<typeof Icon>('./icons/*.svg', {
   query: '?solid',
   import: 'default',
   eager: true,
 });
 ```
+
+Vite needs the type argument to infer the component type for the custom `?solid`
+query. With `eager: true`, the values are components. With the default lazy mode,
+the values are functions that resolve to components.
 
 ## Options
 

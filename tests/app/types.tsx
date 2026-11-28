@@ -6,4 +6,15 @@ const icon: JSX.Element = <Icon width={24} class="icon" aria-hidden="true" />
 const url: string = Icon
 // @ts-expect-error Unknown SVG props should remain type errors.
 const invalid = <Icon notAnSvgAttribute="invalid" />
-void [icon, url, invalid]
+const eagerIcons = import.meta.glob<typeof Icon>('./*.svg', {
+  query: '?solid',
+  import: 'default',
+  eager: true,
+})
+const lazyIcons = import.meta.glob<typeof Icon>('./*.svg', {
+  query: '?solid',
+  import: 'default',
+})
+const typedEager: Record<string, typeof Icon> = eagerIcons
+const typedLazy: Record<string, () => Promise<typeof Icon>> = lazyIcons
+void [icon, url, invalid, typedEager, typedLazy]
