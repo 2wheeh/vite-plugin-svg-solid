@@ -1,5 +1,11 @@
 import { defineConfig } from 'vite-plus'
 
+const consumer = {
+  include: ['tests/integration/*.test.ts'],
+  hookTimeout: 120_000,
+  testTimeout: 30_000,
+}
+
 export default defineConfig({
   fmt: {
     ignorePatterns: ['**/*.md', 'pnpm-lock.yaml'],
@@ -20,5 +26,17 @@ export default defineConfig({
     publint: { strict: true },
     attw: { profile: 'esm-only', level: 'error' },
   },
-  test: { include: ['tests/*.test.ts'] },
+  test: {
+    projects: [
+      { test: { name: 'unit', include: ['tests/*.test.ts'] } },
+      {
+        test: {
+          ...consumer,
+          name: 'compatibility',
+          env: { SVG_SOLID_TEST_PACKED: '0' },
+        },
+      },
+      { test: { ...consumer, name: 'packed', env: { SVG_SOLID_TEST_PACKED: '1' } } },
+    ],
+  },
 })

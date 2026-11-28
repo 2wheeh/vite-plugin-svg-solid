@@ -48,13 +48,13 @@
     "lint": "vp lint",
     "lint:fix": "vp check --fix",
     "typecheck": "tsc --noEmit",
-    "test": "pnpm test:unit && pnpm test:e2e",
-    "test:unit": "vp test run",
-    "test:e2e": "pnpm build && node scripts/test-compatibility.mjs",
+    "test": "pnpm build && vp test run --project unit --project compatibility",
+    "test:unit": "vp test run --project unit",
+    "test:e2e": "pnpm build && vp test run --project compatibility",
     "test:build": "pnpm build",
-    "test:pack": "node scripts/test-packed-consumer.mjs",
+    "test:pack": "vp test run --project packed",
     "test:package": "pnpm test:build && pnpm test:pack",
-    "verify": "pnpm check && pnpm test:unit && pnpm test:e2e && pnpm test:package",
+    "verify": "pnpm check && pnpm build && vp test run",
     "release": "pnpm build && changeset publish"
   },
   "dependencies": {

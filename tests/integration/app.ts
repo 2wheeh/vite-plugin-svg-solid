@@ -1,0 +1,103 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import { chromium, expect as expectPage, type Page } from '@playwright/test'
+import type { PreviewServer, ViteDevServer } from 'vite'
+import { test as base, expect } from 'vite-plus/test'
+
+export const test = base
+  // oxlint-disable-next-line no-empty-pattern -- Vitest requires a destructured fixture context.
+  .extend('browser', { scope: 'file' }, async ({}, { onCleanup }) => {
+    const browser = await chromium.launch()
+    onCleanup(() => browser.close())
+    return browser
+  })
+  .extend('browserPage', async ({ browser }, { onCleanup }) => {
+    const page = await browser.newPage()
+    onCleanup(() => page.close())
+    const errors: string[] = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    return { page, errors }
+  })
+
+export function serverUrl(server: ViteDevServer | PreviewServer) {
+  const address = server.httpServer?.address()
+  assert.ok(address && typeof address === 'object')
+  return `http://127.0.0.1:${address.port}`
+}
+
+export async function checkPage(
+  { page, errors }: { page: Page; errors: string[] },
+  url: string,
+) {
+  await page.goto(url)
+  const icon = page.getByTestId('icon')
+  await expectPage(icon).toHaveAttribute('width', '32')
+  await expectPage(icon).toHaveAttribute('viewBox', '0 0 24 24')
+  await expectPage(icon).toHaveAttribute('class', 'icon')
+  await expectPage(icon).toHaveAttribute('aria-label', 'Demo icon')
+  expect(await icon.evaluate((node) => node.namespaceURI)).toBe(
+    'http://www.w3.org/2000/svg',
+  )
+  await page.getByRole('button', { name: 'Resize' }).click()
+  await expectPage(icon).toHaveAttribute('width', '40')
+  await icon.click()
+  await expectPage(icon).toHaveAttribute('width', '41')
+  await expectPage(page.getByTestId('complex').locator('text')).toHaveText(
+    '{literal} & <safe>',
+  )
+  await expectPage(page.getByTestId('raw')).toContainText('<svg')
+  await expectPage(page.getByTestId('glob')).toHaveText('2')
+  expect(
+    await page
+      .getByRole('img', { name: 'URL import' })
+      .evaluate(
+        (img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0,
+      ),
+  ).toBe(true)
+
+  const use = page.getByTestId('complex').locator('use')
+  const href = await use.getAttribute('xlink:href')
+  assert.ok(href)
+  expect(href).toMatch(/^#/)
+  expect(
+    await use.evaluate((node) =>
+      node.getAttributeNS('http://www.w3.org/1999/xlink', 'href'),
+    ),
+  ).toBe(href)
+  await expectPage(page.locator(`[id="${href.slice(1)}"]`)).toHaveCount(1)
+  expect(errors).toEqual([])
+}
+
+export function checkSsrHtml(html: string) {
+  expect(html).toMatch(/<svg/)
+  expect(html).toMatch(/width="32"/)
+}
+
+export function installHydrationRoute(server: ViteDevServer) {
+  server.middlewares.use('/hydrate', async (_request, response, next) => {
+    try {
+      const { render, generateHydrationScript } =
+        await server.ssrLoadModule('/server.tsx')
+      const iconModule = await server.ssrLoadModule('/icon.svg?solid')
+      expect(iconModule.$$moduleUrl).toBe('icon.svg?solid')
+      const html = await render()
+      checkSsrHtml(html)
+      const template = (
+        await readFile(resolve(server.config.root, 'index.html'), 'utf8')
+      ).replace(
+        '<div id="app"></div>',
+        `<div id="app">${html}</div><script>window.__ssrIcon = document.querySelector('[data-testid="icon"]')</script>`,
+      )
+      response.setHeader('Content-Type', 'text/html')
+      response.end(
+        await server.transformIndexHtml(
+          '/hydrate',
+          template.replace('</head>', `${generateHydrationScript()}</head>`),
+        ),
+      )
+    } catch (error) {
+      next(error)
+    }
+  })
+}
