@@ -12,5 +12,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "tests/*.test.ts", "*.config.ts", "client.d.ts"]
+  "include": ["src", "tests/*.test.ts", "tests/integration", "*.config.ts", "client.d.ts"]
 }
