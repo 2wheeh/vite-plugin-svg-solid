@@ -4,20 +4,19 @@ Import SVG files as Solid 2 components in Vite.
 
 ## Install
 
-Requires Node.js 22.12+, Vite 8, Solid `2.0.0-rc.3` or later, and
-`@solidjs/vite-plugin` `3.0.0-next.34` or later within their current major versions.
-For Solid `rc.10`:
+Requires Node.js 22.12+ and Vite 8. Use Solid 2 and `@solidjs/vite-plugin` 3
+for new projects. Install matching versions of `solid-js` and `@solidjs/web`.
 
 ```sh
-pnpm add --save-exact solid-js@2.0.0-rc.10 @solidjs/web@2.0.0-rc.10
-pnpm add -D vite-plugin-svg-solid vite@^8
-pnpm add -D --save-exact @solidjs/vite-plugin@3.0.0-next.46
+pnpm add --save-exact solid-js@2.0.4 @solidjs/web@2.0.4
+pnpm add -D vite-plugin-svg-solid vite@^8 @solidjs/vite-plugin@^3
 ```
 
-Tested combinations (`solid-js` and `@solidjs/web` must use the same version):
+### Tested combinations
 
 | Solid | `@solidjs/vite-plugin` |
 | --- | --- |
+| `2.0.4` | `3.0.1` |
 | `2.0.0-rc.3` | `3.0.0-next.34` |
 | `2.0.0-rc.9` | `3.0.0-next.44` |
 | `2.0.0-rc.10` | `3.0.0-next.46` |
