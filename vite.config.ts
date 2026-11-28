@@ -17,6 +17,8 @@ export default defineConfig({
     dts: true,
     sourcemap: true,
     failOnWarn: 'ci-only',
+    publint: { strict: true },
+    attw: { profile: 'esm-only', level: 'error' },
   },
   test: { include: ['tests/*.test.ts'] },
 })

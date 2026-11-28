@@ -51,9 +51,9 @@
     "test": "pnpm test:unit && pnpm test:e2e",
     "test:unit": "vp test run",
     "test:e2e": "pnpm build && node scripts/test-compatibility.mjs",
-    "test:build": "publint --strict && attw --pack . --profile esm-only",
+    "test:build": "pnpm build",
     "test:pack": "node scripts/test-packed-consumer.mjs",
-    "test:package": "pnpm build && pnpm test:build && pnpm test:pack",
+    "test:package": "pnpm test:build && pnpm test:pack",
     "verify": "pnpm check && pnpm test:unit && pnpm test:e2e && pnpm test:package",
     "release": "pnpm build && changeset publish"
   },
@@ -68,7 +68,7 @@
     "vite": "^8.0.0"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.5",
+    "@arethetypeswrong/core": "^0.18.5",
     "@changesets/changelog-github": "^1.0.1",
     "@changesets/cli": "^3.0.3",
     "@playwright/test": "^1.63.0",
