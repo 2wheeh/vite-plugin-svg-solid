@@ -58,6 +58,7 @@
     "release": "pnpm build && changeset publish"
   },
   "dependencies": {
+    "@jridgewell/gen-mapping": "^0.3.13",
     "@xmldom/xmldom": "^0.9.12",
     "svgo": "^4.1.0"
   },
