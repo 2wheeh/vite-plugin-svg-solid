@@ -12,8 +12,8 @@ export interface SvgsOptions {
   /** Filter SVG component module IDs, including their query strings. */
   include?: FilterPattern
   exclude?: FilterPattern
-  /** Disable optimization, or provide an explicit SVGO configuration. */
-  svgo?: boolean | SvgoConfig
+  /** Disable optimization, or provide an SVGO configuration (component imports ignore `datauri`). */
+  svgo?: boolean | Omit<SvgoConfig, 'datauri'>
 }
 
 /** Import `icon.svg?solid` as a Solid 2 component. Requires `@solidjs/vite-plugin`. */
