@@ -43,6 +43,15 @@ export async function checkPage(
   await expectPage(icon).toHaveAttribute('width', '40')
   await icon.click()
   await expectPage(icon).toHaveAttribute('width', '41')
+  await expectPage(icon.locator('title')).toHaveText('Original icon')
+  const description = icon.locator('desc')
+  await expectPage(description).toHaveText('Width 41')
+  expect(await description.evaluate((node) => node.namespaceURI)).toBe(
+    'http://www.w3.org/2000/svg',
+  )
+  await expectPage(page.getByTestId('empty').locator('desc')).toHaveText(
+    'Appended to empty SVG',
+  )
   await expectPage(page.getByTestId('complex').locator('text')).toHaveText(
     '{literal} & <safe>',
   )
@@ -72,6 +81,9 @@ export async function checkPage(
 export function checkSsrHtml(html: string) {
   expect(html).toMatch(/<svg/)
   expect(html).toMatch(/width="32"/)
+  expect(html).toContain('Original icon')
+  expect(html).toMatch(/<desc[^>]*>[^<]*(?:<!--[^>]*-->)*32/)
+  expect(html).toContain('Appended to empty SVG')
 }
 
 export function installHydrationRoute(server: ViteDevServer) {
