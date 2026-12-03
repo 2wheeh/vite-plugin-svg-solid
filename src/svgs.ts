@@ -6,6 +6,8 @@ import { createSvgFilter } from './lib/filter.js'
 import { optimizeSvg } from './lib/optimize.js'
 import { createSolidTransform } from './lib/solid.js'
 
+const name = 'vite-plugin-svg-solid'
+
 export interface SvgsOptions {
   /** Filter SVG component module IDs, including their query strings. */
   include?: FilterPattern
@@ -17,10 +19,11 @@ export interface SvgsOptions {
 /** Import `icon.svg?solid` as a Solid 2 component. Requires `@solidjs/vite-plugin`. */
 export default function svgs(options: SvgsOptions = {}): Plugin {
   const matches = createSvgFilter(options.include, options.exclude)
+  const owner = Symbol()
   let transformSolid: ReturnType<typeof createSolidTransform> | undefined
 
   return {
-    name: 'vite-plugin-svg-solid',
+    name,
     enforce: 'pre',
     configResolved(config) {
       transformSolid = createSolidTransform(config)
@@ -30,10 +33,14 @@ export default function svgs(options: SvgsOptions = {}): Plugin {
       const filename = id.split('?', 1)[0] as string
       this.addWatchFile(filename)
       const source = optimizeSvg(await readFile(filename, 'utf8'), filename, options.svgo)
-      return { code: svgToComponent(source, filename), map: null }
+      return {
+        code: svgToComponent(source, filename),
+        map: null,
+        meta: { [name]: { owner } },
+      }
     },
     async transform(source, id, transformOptions) {
-      if (!matches(id)) return
+      if (!matches(id) || this.getModuleInfo(id)?.meta[name]?.owner !== owner) return
       return transformSolid?.call(this, source, id, transformOptions)
     },
   }
