@@ -65,7 +65,9 @@ Solid. Import SVGs from your source directory, outside `public`.
 Import multiple icons:
 
 ```ts
-const icons = import.meta.glob('./icons/*.svg', {
+import type Icon from './icon.svg?solid';
+
+const icons = import.meta.glob<typeof Icon>('./icons/*.svg', {
   query: '?solid',
   import: 'default',
   eager: true,
