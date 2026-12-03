@@ -22,5 +22,6 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm verify
+        env:
+          PLAYWRIGHT_CHROMIUM_CHANNEL: chrome
