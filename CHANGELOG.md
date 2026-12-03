@@ -1,5 +1,23 @@
 # vite-plugin-svg-solid
 
+## 1.0.1
+
+### Patch Changes
+
+- [#11](https://github.com/2wheeh/vite-plugin-svg-solid/pull/11) [`4450af2`](https://github.com/2wheeh/vite-plugin-svg-solid/commit/4450af2189a76508ca484a843cc4eb44e11261cc) Thanks [@2wheeh](https://github.com/2wheeh)! - Fixed SVG components dropping JSX children when the source SVG already has children. Passed children now appear after the original SVG content.
+
+- [#15](https://github.com/2wheeh/vite-plugin-svg-solid/pull/15) [`8a2cc10`](https://github.com/2wheeh/vite-plugin-svg-solid/commit/8a2cc10cf968b1de91c506b549439db55be13be7) Thanks [@2wheeh](https://github.com/2wheeh)! - Fixed duplicate SSR exports when an SVG matches multiple plugin instances. The first matching instance supplies the SVG options and compiles the module once.
+
+- [#9](https://github.com/2wheeh/vite-plugin-svg-solid/pull/9) [`fae71d8`](https://github.com/2wheeh/vite-plugin-svg-solid/commit/fae71d889536690293b9ce71014754c434100efb) Thanks [@2wheeh](https://github.com/2wheeh)! - Fixed builds that reuse an SVGO configuration with `datauri` enabled by keeping component imports as SVG markup.
+
+- [#16](https://github.com/2wheeh/vite-plugin-svg-solid/pull/16) [`aeae80e`](https://github.com/2wheeh/vite-plugin-svg-solid/commit/aeae80e35f3d58b3af0a8bbace72a0660b1ac5db) Thanks [@2wheeh](https://github.com/2wheeh)! - Fixed component imports for SVGs that use an explicit SVG namespace prefix on their elements.
+
+- [#4](https://github.com/2wheeh/vite-plugin-svg-solid/pull/4) [`c218d42`](https://github.com/2wheeh/vite-plugin-svg-solid/commit/c218d426a46a8c687f8f033100972f4d395aef30) Thanks [@2wheeh](https://github.com/2wheeh)! - Updated the installation guide for stable Solid 2 and `@solidjs/vite-plugin` 3.
+
+- [#13](https://github.com/2wheeh/vite-plugin-svg-solid/pull/13) [`334cee6`](https://github.com/2wheeh/vite-plugin-svg-solid/commit/334cee64f435a9ea2aadb7885833235ec8fbd718) Thanks [@2wheeh](https://github.com/2wheeh)! - Documented how to type custom SVG component import queries without colliding with Vite's `.svg` URL types in the README.
+
+- [#12](https://github.com/2wheeh/vite-plugin-svg-solid/pull/12) [`eb91f44`](https://github.com/2wheeh/vite-plugin-svg-solid/commit/eb91f44790d67b4166249855dca6bbef48b1174d) Thanks [@2wheeh](https://github.com/2wheeh)! - Documented how to type `import.meta.glob` SVG component imports in the README.
+
 ## 1.0.0
 
 ### Major Changes
