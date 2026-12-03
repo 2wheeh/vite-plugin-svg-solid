@@ -84,8 +84,10 @@ svgs({
 });
 ```
 
-`include` replaces the default `?solid` selection; custom patterns need matching
-TypeScript module declarations. Explicit Vite asset queries always take priority.
+`include` replaces the default `?solid` selection. For custom component imports,
+use a query such as `?icon` with a matching TypeScript declaration so bare `.svg`
+imports keep their Vite URL types. The bundled declaration matches the exact
+`?solid` suffix. Explicit Vite asset queries always take priority.
 
 `svgo` also accepts an SVGO config object. Defaults use `preset-default` and
 `prefixIds`, preserving `viewBox`. A custom `plugins` list replaces those defaults.
