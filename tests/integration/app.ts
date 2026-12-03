@@ -8,7 +8,9 @@ import { test as base, expect } from 'vite-plus/test'
 export const test = base
   // oxlint-disable-next-line no-empty-pattern -- Vitest requires a destructured fixture context.
   .extend('browser', { scope: 'file' }, async ({}, { onCleanup }) => {
-    const browser = await chromium.launch()
+    const browser = await chromium
+      .launch({ channel: 'chrome' })
+      .catch(() => chromium.launch())
     onCleanup(() => browser.close())
     return browser
   })
