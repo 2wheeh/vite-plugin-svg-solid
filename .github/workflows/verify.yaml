@@ -23,5 +23,3 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm verify
-        env:
-          PLAYWRIGHT_CHROMIUM_CHANNEL: chrome
