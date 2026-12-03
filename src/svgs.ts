@@ -6,6 +6,8 @@ import { createSvgFilter } from './lib/filter.js'
 import { optimizeSvg } from './lib/optimize.js'
 import { createSolidTransform } from './lib/solid.js'
 
+const name = 'vite-plugin-svg-solid'
+
 export interface SvgsOptions {
   /** Filter SVG component module IDs, including their query strings. */
   include?: FilterPattern
@@ -21,7 +23,7 @@ export default function svgs(options: SvgsOptions = {}): Plugin {
   let transformSolid: ReturnType<typeof createSolidTransform> | undefined
 
   return {
-    name: 'vite-plugin-svg-solid',
+    name,
     enforce: 'pre',
     configResolved(config) {
       transformSolid = createSolidTransform(config)
@@ -34,11 +36,11 @@ export default function svgs(options: SvgsOptions = {}): Plugin {
       return {
         code: svgToComponent(source, filename),
         map: null,
-        meta: { svgSolidOwner: owner },
+        meta: { [name]: { owner } },
       }
     },
     async transform(source, id, transformOptions) {
-      if (!matches(id) || this.getModuleInfo(id)?.meta.svgSolidOwner !== owner) return
+      if (!matches(id) || this.getModuleInfo(id)?.meta[name]?.owner !== owner) return
       return transformSolid?.call(this, source, id, transformOptions)
     },
   }
