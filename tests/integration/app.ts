@@ -79,6 +79,24 @@ export async function checkPage(
   const path = page.locator(`[id="${href.slice(1)}"]`)
   await expectPage(path).toHaveCount(1)
   expect(await path.evaluate((element) => element instanceof SVGPathElement)).toBe(true)
+  const logos = page.getByTestId(/^solid-logo/)
+  await expectPage(logos).toHaveCount(2)
+  const paints = await logos.evaluateAll((elements) =>
+    elements.map((logo) => ({
+      ids: Array.from(
+        logo.querySelectorAll('linearGradient[id]'),
+        (gradient) => gradient.id,
+      ),
+      fills: Array.from(logo.querySelectorAll('[fill^="url("]'), (shape) =>
+        shape.getAttribute('fill'),
+      ),
+    })),
+  )
+  for (const { ids, fills } of paints) {
+    expect(ids).toHaveLength(2)
+    expect(new Set(fills)).toEqual(new Set(ids.map((id) => `url(#${id})`)))
+  }
+  expect(new Set(paints.flatMap(({ ids }) => ids)).size).toBe(4)
   expect(errors).toEqual([])
 }
 
@@ -103,7 +121,7 @@ export function installHydrationRoute(server: ViteDevServer) {
         await readFile(resolve(server.config.root, 'index.html'), 'utf8')
       ).replace(
         '<div id="app"></div>',
-        `<div id="app">${html}</div><script>window.__ssrIcon = document.querySelector('[data-testid="icon"]')</script>`,
+        `<div id="app">${html}</div><script>window.__ssrIcon = document.querySelector('[data-testid="icon"]');window.__ssrSvgHref = document.querySelector('[data-testid="complex"] use')?.getAttribute('xlink:href')</script>`,
       )
       response.setHeader('Content-Type', 'text/html')
       response.end(

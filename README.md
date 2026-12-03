@@ -82,8 +82,11 @@ svgs({
   include: '**/*.svg?solid',
   exclude: '**/vendor/**',
   svgo: false, // Disable optimization (enabled by default).
+  runtimeIds: true, // Scope internal IDs to each rendered instance.
 });
 ```
+
+Leave `runtimeIds` off for sprites with IDs referenced by other SVGs.
 
 `include` replaces the default `?solid` selection. For custom component imports,
 use a query such as `?icon` with a matching TypeScript declaration so bare `.svg`

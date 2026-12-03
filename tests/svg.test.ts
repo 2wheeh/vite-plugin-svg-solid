@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test'
-import { svgToComponent } from '../src/lib/component.js'
+import { svgToComponent, svgToRuntimeIdComponent } from '../src/lib/component.js'
+import { optimizeSvg } from '../src/lib/optimize.js'
 
 describe('SVG to JSX', () => {
   it('preserves XML values without interpreting braces as expressions', () => {
@@ -49,4 +50,75 @@ describe('SVG to JSX', () => {
       expect(() => svgToComponent(source, 'broken.svg')).toThrow()
     },
   )
+})
+
+describe('SVG IDs', () => {
+  it('uses different default prefixes for files with the same basename', () => {
+    const source =
+      '<svg><defs><linearGradient id="paint"><stop stop-color="red"/></linearGradient></defs><rect width="24" height="24" fill="url(#paint)"/></svg>'
+    const first = optimizeSvg(source, '/app/a/icon.svg', true, 'a/icon.svg')
+    const second = optimizeSvg(source, '/app/b/icon.svg', true, 'b/icon.svg')
+    const firstId = /id="([^"]+)"/.exec(first)?.[1]
+    const secondId = /id="([^"]+)"/.exec(second)?.[1]
+    expect(firstId).toBeTruthy()
+    expect(secondId).toBeTruthy()
+    expect(firstId).not.toBe(secondId)
+    expect(first).toContain(`url(#${firstId})`)
+    expect(second).toContain(`url(#${secondId})`)
+  })
+
+  it('rewrites internal references and retains the root ID and external references', () => {
+    const source = `<svg id="root" aria-labelledby="label external">
+      <style><![CDATA[#shape{fill:url(#paint)}#external{mask:url(#global)}]]></style>
+      <title id="label">Label</title>
+      <linearGradient id="paint"/>
+      <path id="shape" style="fill:url('#paint')" stroke="url(#paint)"/>
+      <animate id="animation" begin="shape.click; external.end"/>
+      <use href="#shape"/>
+      <use href="#external"/>
+      <use href="sprite.svg#shape"/>
+    </svg>`
+    const code = svgToRuntimeIdComponent(source, 'icon.svg')
+    expect(code).toContain('createUniqueId()')
+    expect(code).toContain('id={"root"}')
+    expect(code).toContain('aria-labelledby={"" + svgId + "label external"}')
+    expect(code).toContain(
+      '{"#" + svgId + "shape{fill:url(#" + svgId + "paint)}#external{mask:url(#global)}"}',
+    )
+    expect(code).toContain('style={"fill:url(#" + svgId + "paint)"}')
+    expect(code).toContain('stroke={"url(#" + svgId + "paint)"}')
+    expect(code).toContain('begin={"" + svgId + "shape.click; external.end"}')
+    expect(code).toContain('href={"#" + svgId + "shape"}')
+    expect(code).toContain('href={"#external"}')
+    expect(code).toContain('href={"sprite.svg#shape"}')
+  })
+
+  it('rewrites local CSS references in variables and exact attribute selectors', () => {
+    const source = `<svg>
+      <style><![CDATA[[id="target"]{--paint:url(#paint);fill:var(--paint)}
+        [id=TARGET i]{stroke:var(--stroke,url(#paint))}
+        [id="external"]{--paint:url(#external)}]]></style>
+      <linearGradient id="paint"/>
+      <path id="target" style="--paint:url(#paint);fill:var(--paint)"/>
+    </svg>`
+    const code = svgToRuntimeIdComponent(source, 'icon.svg')
+    expect(code).toContain('[id=\\"' + '" + svgId + "target\\"')
+    expect(code).toContain('[id=" + svgId + "TARGET i]')
+    expect(code).toContain('--paint:url(#" + svgId + "paint)')
+    expect(code).toContain('var(--stroke,url(#" + svgId + "paint))')
+    expect(code).toContain('[id=\\"external\\"]{--paint:url(#external)}')
+    expect(code).toContain('style={"--paint:url(#" + svgId + "paint);fill:var(--paint)"}')
+
+    const selector = svgToRuntimeIdComponent(
+      '<svg><style>[id="target"]{opacity:.5}</style><path id="target"/></svg>',
+      'icon.svg',
+    )
+    expect(selector).toContain('[id=\\"' + '" + svgId + "target\\"')
+  })
+
+  it('skips runtime ID generation for an SVG without internal IDs', () => {
+    expect(
+      svgToRuntimeIdComponent('<svg id="root"><path/></svg>', 'icon.svg'),
+    ).not.toContain('createUniqueId')
+  })
 })
