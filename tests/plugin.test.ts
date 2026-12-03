@@ -2,14 +2,14 @@ import type { Config as SvgoConfig } from 'svgo'
 import { fileURLToPath } from 'node:url'
 import { createServer, type ViteDevServer } from 'vite'
 import { afterEach, describe, expect, it } from 'vite-plus/test'
-import svgs from '../src/index.js'
+import svgs, { type SvgsOptions } from '../src/index.js'
 
 const servers: ViteDevServer[] = []
 afterEach(async () => {
   await Promise.all(servers.splice(0).map((server) => server.close()))
 })
 
-async function load(query: string, options = {}) {
+async function load(query: string, options: SvgsOptions = {}) {
   const server = await createServer({
     configFile: false,
     logLevel: 'silent',
@@ -69,4 +69,9 @@ describe('component selection', () => {
       expect(svgo.datauri).toBe(datauri)
     },
   )
+  it('omits datauri from direct SVGO option literals while still ignoring it at runtime', async () => {
+    // @ts-expect-error Component imports always compile SVG markup, not data URIs.
+    const result = await load('?solid', { svgo: { datauri: 'base64', plugins: [] } })
+    expect(result).toHaveProperty('code', expect.stringContaining('Original icon'))
+  })
 })
