@@ -92,5 +92,6 @@ imports keep their Vite URL types. The bundled declaration matches the exact
 
 `svgo` also accepts an SVGO config object. Defaults use `preset-default` and
 `prefixIds`, preserving `viewBox`. A custom `plugins` list replaces those defaults.
+Default optimization skips sprites with named `<symbol>` elements.
 
 MIT.

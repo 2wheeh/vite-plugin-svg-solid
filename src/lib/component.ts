@@ -27,7 +27,7 @@ function serialize(node: Node, root = false): string {
   }
 }
 
-export function svgToComponent(source: string, filename: string): string {
+export function parseSvg(source: string, filename: string): Element {
   const document = new DOMParser({
     onError(level, message) {
       throw new Error(`${filename}: ${level}: ${message}`)
@@ -37,5 +37,10 @@ export function svgToComponent(source: string, filename: string): string {
   if (root?.localName !== 'svg' || (root.prefix && root.namespaceURI !== svgNamespace)) {
     throw new Error(`${filename}: Expected an <svg> root element`)
   }
+  return root
+}
+
+export function svgToComponent(source: string, filename: string): string {
+  const root = parseSvg(source, filename)
   return `export default function SvgComponent(props = {}) { return ${serialize(root, true)}; }`
 }
