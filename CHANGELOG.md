@@ -1,5 +1,11 @@
 # vite-plugin-svg-solid
 
+## 1.0.2
+
+### Patch Changes
+
+- [#20](https://github.com/2wheeh/vite-plugin-svg-solid/pull/20) [`6955906`](https://github.com/2wheeh/vite-plugin-svg-solid/commit/695590631aef3076ef4b934154fa5648287877a5) Thanks [@2wheeh](https://github.com/2wheeh)! - Fixed direct Vite dev `transformRequest` calls for SVG modules by tracking loaded module ownership per environment instead of relying on `load` metadata before a module enters the module graph.
+
 ## 1.0.1
 
 ### Patch Changes
