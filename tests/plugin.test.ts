@@ -100,3 +100,24 @@ it('compiles a module once when multiple SVG plugin filters match', async () => 
     build({ ...config, build: { ssr: 'server.tsx', write: false } }),
   ).resolves.toBeDefined()
 })
+
+it('transforms direct dev requests before the module enters the graph', async () => {
+  const root = fileURLToPath(new URL('./app', import.meta.url))
+  const server = await createServer({
+    root,
+    configFile: false,
+    plugins: [
+      svgs({ include: '**/icon.svg?solid', svgo: false }),
+      svgs(),
+      solid({ ssr: true }),
+    ],
+    server: { middlewareMode: true, watch: null, ws: false, hmr: false },
+  })
+  servers.push(server)
+  const client = await server.transformRequest('/icon.svg?solid')
+  expect(client?.code).toContain('Original icon')
+  expect(client?.code).not.toContain('{...props}')
+  const ssr = await server.transformRequest('/icon.svg?solid', { ssr: true })
+  expect(ssr?.code).toContain('Original icon')
+  expect(ssr?.code.match(/const \$\$moduleUrl =/g)).toHaveLength(1)
+})
