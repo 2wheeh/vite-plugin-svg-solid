@@ -10,7 +10,7 @@ afterEach(async () => {
   await Promise.all(servers.splice(0).map((server) => server.close()))
 })
 
-async function load(query: string, options: SvgsOptions = {}) {
+async function load(query: string, options: SvgsOptions = {}, filename = 'icon.svg') {
   const server = await createServer({
     configFile: false,
     logLevel: 'silent',
@@ -19,7 +19,7 @@ async function load(query: string, options: SvgsOptions = {}) {
   })
   servers.push(server)
   return server.environments.client.pluginContainer.load(
-    `${fileURLToPath(new URL('./app/icon.svg', import.meta.url))}${query}`,
+    `${fileURLToPath(new URL(`./app/${filename}`, import.meta.url))}${query}`,
   )
 }
 
@@ -46,6 +46,14 @@ describe('component selection', () => {
       'code',
       expect.stringContaining('Original icon'),
     )
+  })
+  it('preserves sprite symbols and their public IDs with default optimization', async () => {
+    const result = await load('?solid', {}, 'sprite.svg')
+    expect(result).toHaveProperty('code', expect.stringContaining('<symbol id={"shape"}'))
+  })
+  it('allows an explicit SVGO configuration for sprite files', async () => {
+    const result = await load('?solid', { svgo: {} }, 'sprite.svg')
+    expect(result).toHaveProperty('code', expect.not.stringContaining('<symbol'))
   })
   it('allows a custom include and applies exclude', async () => {
     expect(await load('?component', { include: '**/*.svg?component' })).toHaveProperty(

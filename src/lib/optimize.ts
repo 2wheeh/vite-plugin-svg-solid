@@ -1,4 +1,5 @@
 import { optimize, type Config as SvgoConfig } from 'svgo'
+import { parseSvg } from './component.js'
 
 function componentConfig(options: SvgoConfig): SvgoConfig {
   const config = { ...options }
@@ -13,6 +14,16 @@ export function optimizeSvg(
   options: boolean | SvgoConfig = true,
 ): string {
   if (options === false) return source
+  if (
+    options === true &&
+    source.includes('<symbol') &&
+    Array.from(parseSvg(source, filename).getElementsByTagName('symbol')).some((symbol) =>
+      symbol.hasAttribute('id'),
+    )
+  ) {
+    // A symbol may be referenced by another SVG in the document.
+    return source
+  }
 
   return optimize(source, {
     // Preserve viewBox for responsive sizing, and isolate IDs per file.
